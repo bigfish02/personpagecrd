@@ -89,7 +89,7 @@ func (in *PersonPageSpec) DeepCopyInto(out *PersonPageSpec) {
 	*out = *in
 	if in.SubApplications != nil {
 		in, out := &in.SubApplications, &out.SubApplications
-		*out = make([]string, len(*in))
+		*out = make([]SubApplication, len(*in))
 		copy(*out, *in)
 	}
 	return
