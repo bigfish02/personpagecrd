@@ -36,11 +36,11 @@ type PersonPageSpec struct {
 	SubApplications []string `json:"subApplications"`
 }
 
-//type SubApplication struct {
-//	Name       string `json:"name"`
-//	Controller string `json:"controller"`
-//	Type       string `json:"type"`
-//}
+type SubApplication struct {
+	Name      string `json:"name"`
+	Owner     string `json:"owner"`
+	Namespace string `json:"namespace"`
+}
 
 // +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
 

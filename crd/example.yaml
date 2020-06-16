@@ -2,10 +2,14 @@ apiVersion: xiaohongshu.com/v1
 kind: PersonPage
 metadata:
   name: liuding-12345
-  spec:
-    description: "Bug修复"
-    owner: "liuding"
-    expireDay: 7
-    subApplications:
-      - "person-ones-liuding"
-      - "person-edith-liuding"
+spec:
+  description: "Bug修复"
+  owner: "liuding"
+  expireDay: 7
+  subApplications:
+    - name: "person-ones-liuding"
+      namespace: "default"
+      owner: "liuding"
+    - name: "person-bdms-liuding"
+      namespace: "default"
+      owner: "liuding"
