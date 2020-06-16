@@ -6,6 +6,6 @@ metadata:
     description: "Bug修复"
     owner: "liuding"
     expireDay: 7
-    childApps:
+    sub:
       - "person-ones-liuding"
       - "person-edith-liuding"
