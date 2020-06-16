@@ -1,8 +1,9 @@
 apiVersion: xiaohongshu.com/v1
 kind: PersonPage
 metadata:
-  name: Bug修复
+  name: liuding-12345
   spec:
+    description: "Bug修复"
     owner: "liuding"
     expireDay: 7
     childApps:

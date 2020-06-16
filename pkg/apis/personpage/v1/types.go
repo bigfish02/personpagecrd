@@ -31,6 +31,7 @@ type PersonPageSpec struct {
 	//
 	// this is where you would put your custom resource data
 	Owner          string   `json:"owner"`
+	Description    string   `json:"description"`
 	ExpireDay      int      `json:"expireDay"`
 	SubApplication []string `json:"subApplication"`
 }
