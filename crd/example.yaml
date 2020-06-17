@@ -6,12 +6,15 @@ spec:
   description: "Bug修复"
   owner: "liuding"
   expireDay: 7
+  env: "xx"
   subApplications:
     - name: "p-ones-32sv"
       parent: "ones"
       namespace: "default"
       owner: "liuding"
+      initialImageTag: "master"
     - name: "p-bdms-32sv"
       parent: "bdms"
       namespace: "default"
       owner: "liuding"
+      initialImageTag: "master"

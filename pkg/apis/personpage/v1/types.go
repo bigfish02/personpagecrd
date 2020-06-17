@@ -32,6 +32,7 @@ type PersonPageSpec struct {
 	// this is where you would put your custom resource data
 	Owner           string           `json:"owner"`
 	Description     string           `json:"description"`
+	Env             string           `json:"env"`
 	ExpireDay       int              `json:"expireDay"`
 	SubApplications []SubApplication `json:"subApplications"`
 }
@@ -41,6 +42,7 @@ type SubApplication struct {
 	Owner     string `json:"owner"`
 	Namespace string `json:"namespace"`
 	Parent    string `json:"parent"`
+	ImageTag  string `json:"ImageTag"`
 }
 
 // +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
