@@ -42,7 +42,7 @@ type SubApplication struct {
 	Owner     string `json:"owner"`
 	Namespace string `json:"namespace"`
 	Parent    string `json:"parent"`
-	ImageTag  string `json:"ImageTag"`
+	ImageTag  string `json:"imageTag"`
 }
 
 // +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
