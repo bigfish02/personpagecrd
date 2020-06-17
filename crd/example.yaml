@@ -7,9 +7,11 @@ spec:
   owner: "liuding"
   expireDay: 7
   subApplications:
-    - name: "person-ones-liuding"
+    - name: "p-ones-32sv"
+      parent: "ones"
       namespace: "default"
       owner: "liuding"
-    - name: "person-bdms-liuding"
+    - name: "p-bdms-32sv"
+      parent: "bdms"
       namespace: "default"
       owner: "liuding"
