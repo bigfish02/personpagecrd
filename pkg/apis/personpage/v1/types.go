@@ -33,16 +33,24 @@ type PersonPageSpec struct {
 	Owner           string           `json:"owner"`
 	Description     string           `json:"description"`
 	Env             string           `json:"env"`
+	Override        Override         `json:"override"`
 	ExpireDay       int              `json:"expireDay"`
 	SubApplications []SubApplication `json:"subApplications"`
 }
-
+type Override struct {
+	ENV []EnvVar
+}
 type SubApplication struct {
 	Name      string `json:"name"`
 	Owner     string `json:"owner"`
 	Namespace string `json:"namespace"`
 	Parent    string `json:"parent"`
 	ImageTag  string `json:"imageTag"`
+}
+
+type EnvVar struct {
+	Name  string `json:"name"`
+	Value string `json:"value"`
 }
 
 // +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
