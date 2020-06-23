@@ -31,6 +31,7 @@ type PersonPageSpec struct {
 	//
 	// this is where you would put your custom resource data
 	Owner           string           `json:"owner"`
+	SharedPerson    []string         `json:"sharedPerson"`
 	Description     string           `json:"description"`
 	Env             string           `json:"env"`
 	Override        Override         `json:"override"`
