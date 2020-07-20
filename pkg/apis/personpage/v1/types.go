@@ -30,17 +30,15 @@ type PersonPageSpec struct {
 	// Cidr and Gateway are example custom spec fields
 	//
 	// this is where you would put your custom resource data
-	Owner           string           `json:"owner"`
-	SharedPerson    []string         `json:"sharedPerson"`
-	Description     string           `json:"description"`
-	Env             string           `json:"env"`
-	Override        Override         `json:"override"`
-	ExpireDay       int              `json:"expireDay"`
-	SubApplications []SubApplication `json:"subApplications"`
+	Owner             string           `json:"owner"`
+	SharedPerson      []string         `json:"sharedPerson"`
+	IngressNamespaces []string         `json:"ingressNamespaces"`
+	Description       string           `json:"description"`
+	Env               string           `json:"env"`
+	ExpireDay         int              `json:"expireDay"`
+	SubApplications   []SubApplication `json:"subApplications"`
 }
-type Override struct {
-	ENV []EnvVar
-}
+
 type SubApplication struct {
 	Name      string `json:"name"`
 	Owner     string `json:"owner"`
