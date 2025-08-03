@@ -19,6 +19,7 @@ limitations under the License.
 package v1
 
 import (
+	"context"
 	time "time"
 
 	personpagev1 "github.com/bigfish02/personpagecrd/pkg/apis/personpage/v1"
@@ -61,13 +62,13 @@ func NewFilteredPersonPageInformer(client versioned.Interface, namespace string,
 				if tweakListOptions != nil {
 					tweakListOptions(&options)
 				}
-				return client.XiaohongshuV1().PersonPages(namespace).List(options)
+				return client.XiaohongshuV1().PersonPages(namespace).List(context.TODO(), options)
 			},
 			WatchFunc: func(options metav1.ListOptions) (watch.Interface, error) {
 				if tweakListOptions != nil {
 					tweakListOptions(&options)
 				}
-				return client.XiaohongshuV1().PersonPages(namespace).Watch(options)
+				return client.XiaohongshuV1().PersonPages(namespace).Watch(context.TODO(), options)
 			},
 		},
 		&personpagev1.PersonPage{},

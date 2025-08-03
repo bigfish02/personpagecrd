@@ -19,10 +19,14 @@ limitations under the License.
 package fake
 
 import (
-	personpagev1 "github.com/bigfish02/personpagecrd/pkg/apis/personpage/v1"
-	v1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+	"context"
+	json "encoding/json"
+	"fmt"
+
+	v1 "github.com/bigfish02/personpagecrd/pkg/apis/personpage/v1"
+	personpagev1 "github.com/bigfish02/personpagecrd/pkg/generated/applyconfiguration/personpage/v1"
+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	labels "k8s.io/apimachinery/pkg/labels"
-	schema "k8s.io/apimachinery/pkg/runtime/schema"
 	types "k8s.io/apimachinery/pkg/types"
 	watch "k8s.io/apimachinery/pkg/watch"
 	testing "k8s.io/client-go/testing"
@@ -34,25 +38,25 @@ type FakePersonPages struct {
 	ns   string
 }
 
-var personpagesResource = schema.GroupVersionResource{Group: "xiaohongshu.com", Version: "v1", Resource: "personpages"}
+var personpagesResource = v1.SchemeGroupVersion.WithResource("personpages")
 
-var personpagesKind = schema.GroupVersionKind{Group: "xiaohongshu.com", Version: "v1", Kind: "PersonPage"}
+var personpagesKind = v1.SchemeGroupVersion.WithKind("PersonPage")
 
 // Get takes name of the personPage, and returns the corresponding personPage object, and an error if there is any.
-func (c *FakePersonPages) Get(name string, options v1.GetOptions) (result *personpagev1.PersonPage, err error) {
+func (c *FakePersonPages) Get(ctx context.Context, name string, options metav1.GetOptions) (result *v1.PersonPage, err error) {
 	obj, err := c.Fake.
-		Invokes(testing.NewGetAction(personpagesResource, c.ns, name), &personpagev1.PersonPage{})
+		Invokes(testing.NewGetAction(personpagesResource, c.ns, name), &v1.PersonPage{})
 
 	if obj == nil {
 		return nil, err
 	}
-	return obj.(*personpagev1.PersonPage), err
+	return obj.(*v1.PersonPage), err
 }
 
 // List takes label and field selectors, and returns the list of PersonPages that match those selectors.
-func (c *FakePersonPages) List(opts v1.ListOptions) (result *personpagev1.PersonPageList, err error) {
+func (c *FakePersonPages) List(ctx context.Context, opts metav1.ListOptions) (result *v1.PersonPageList, err error) {
 	obj, err := c.Fake.
-		Invokes(testing.NewListAction(personpagesResource, personpagesKind, c.ns, opts), &personpagev1.PersonPageList{})
+		Invokes(testing.NewListAction(personpagesResource, personpagesKind, c.ns, opts), &v1.PersonPageList{})
 
 	if obj == nil {
 		return nil, err
@@ -62,8 +66,8 @@ func (c *FakePersonPages) List(opts v1.ListOptions) (result *personpagev1.Person
 	if label == nil {
 		label = labels.Everything()
 	}
-	list := &personpagev1.PersonPageList{ListMeta: obj.(*personpagev1.PersonPageList).ListMeta}
-	for _, item := range obj.(*personpagev1.PersonPageList).Items {
+	list := &v1.PersonPageList{ListMeta: obj.(*v1.PersonPageList).ListMeta}
+	for _, item := range obj.(*v1.PersonPageList).Items {
 		if label.Matches(labels.Set(item.Labels)) {
 			list.Items = append(list.Items, item)
 		}
@@ -72,57 +76,79 @@ func (c *FakePersonPages) List(opts v1.ListOptions) (result *personpagev1.Person
 }
 
 // Watch returns a watch.Interface that watches the requested personPages.
-func (c *FakePersonPages) Watch(opts v1.ListOptions) (watch.Interface, error) {
+func (c *FakePersonPages) Watch(ctx context.Context, opts metav1.ListOptions) (watch.Interface, error) {
 	return c.Fake.
 		InvokesWatch(testing.NewWatchAction(personpagesResource, c.ns, opts))
 
 }
 
 // Create takes the representation of a personPage and creates it.  Returns the server's representation of the personPage, and an error, if there is any.
-func (c *FakePersonPages) Create(personPage *personpagev1.PersonPage) (result *personpagev1.PersonPage, err error) {
+func (c *FakePersonPages) Create(ctx context.Context, personPage *v1.PersonPage, opts metav1.CreateOptions) (result *v1.PersonPage, err error) {
 	obj, err := c.Fake.
-		Invokes(testing.NewCreateAction(personpagesResource, c.ns, personPage), &personpagev1.PersonPage{})
+		Invokes(testing.NewCreateAction(personpagesResource, c.ns, personPage), &v1.PersonPage{})
 
 	if obj == nil {
 		return nil, err
 	}
-	return obj.(*personpagev1.PersonPage), err
+	return obj.(*v1.PersonPage), err
 }
 
 // Update takes the representation of a personPage and updates it. Returns the server's representation of the personPage, and an error, if there is any.
-func (c *FakePersonPages) Update(personPage *personpagev1.PersonPage) (result *personpagev1.PersonPage, err error) {
+func (c *FakePersonPages) Update(ctx context.Context, personPage *v1.PersonPage, opts metav1.UpdateOptions) (result *v1.PersonPage, err error) {
 	obj, err := c.Fake.
-		Invokes(testing.NewUpdateAction(personpagesResource, c.ns, personPage), &personpagev1.PersonPage{})
+		Invokes(testing.NewUpdateAction(personpagesResource, c.ns, personPage), &v1.PersonPage{})
 
 	if obj == nil {
 		return nil, err
 	}
-	return obj.(*personpagev1.PersonPage), err
+	return obj.(*v1.PersonPage), err
 }
 
 // Delete takes name of the personPage and deletes it. Returns an error if one occurs.
-func (c *FakePersonPages) Delete(name string, options *v1.DeleteOptions) error {
+func (c *FakePersonPages) Delete(ctx context.Context, name string, opts metav1.DeleteOptions) error {
 	_, err := c.Fake.
-		Invokes(testing.NewDeleteAction(personpagesResource, c.ns, name), &personpagev1.PersonPage{})
+		Invokes(testing.NewDeleteActionWithOptions(personpagesResource, c.ns, name, opts), &v1.PersonPage{})
 
 	return err
 }
 
 // DeleteCollection deletes a collection of objects.
-func (c *FakePersonPages) DeleteCollection(options *v1.DeleteOptions, listOptions v1.ListOptions) error {
-	action := testing.NewDeleteCollectionAction(personpagesResource, c.ns, listOptions)
+func (c *FakePersonPages) DeleteCollection(ctx context.Context, opts metav1.DeleteOptions, listOpts metav1.ListOptions) error {
+	action := testing.NewDeleteCollectionAction(personpagesResource, c.ns, listOpts)
 
-	_, err := c.Fake.Invokes(action, &personpagev1.PersonPageList{})
+	_, err := c.Fake.Invokes(action, &v1.PersonPageList{})
 	return err
 }
 
 // Patch applies the patch and returns the patched personPage.
-func (c *FakePersonPages) Patch(name string, pt types.PatchType, data []byte, subresources ...string) (result *personpagev1.PersonPage, err error) {
+func (c *FakePersonPages) Patch(ctx context.Context, name string, pt types.PatchType, data []byte, opts metav1.PatchOptions, subresources ...string) (result *v1.PersonPage, err error) {
 	obj, err := c.Fake.
-		Invokes(testing.NewPatchSubresourceAction(personpagesResource, c.ns, name, data, subresources...), &personpagev1.PersonPage{})
+		Invokes(testing.NewPatchSubresourceAction(personpagesResource, c.ns, name, pt, data, subresources...), &v1.PersonPage{})
 
 	if obj == nil {
 		return nil, err
 	}
-	return obj.(*personpagev1.PersonPage), err
+	return obj.(*v1.PersonPage), err
+}
+
+// Apply takes the given apply declarative configuration, applies it and returns the applied personPage.
+func (c *FakePersonPages) Apply(ctx context.Context, personPage *personpagev1.PersonPageApplyConfiguration, opts metav1.ApplyOptions) (result *v1.PersonPage, err error) {
+	if personPage == nil {
+		return nil, fmt.Errorf("personPage provided to Apply must not be nil")
+	}
+	data, err := json.Marshal(personPage)
+	if err != nil {
+		return nil, err
+	}
+	name := personPage.Name
+	if name == nil {
+		return nil, fmt.Errorf("personPage.Name must be provided to Apply")
+	}
+	obj, err := c.Fake.
+		Invokes(testing.NewPatchSubresourceAction(personpagesResource, c.ns, *name, types.ApplyPatchType, data), &v1.PersonPage{})
+
+	if obj == nil {
+		return nil, err
+	}
+	return obj.(*v1.PersonPage), err
 }

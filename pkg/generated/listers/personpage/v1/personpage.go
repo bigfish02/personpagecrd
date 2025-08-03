@@ -26,8 +26,10 @@ import (
 )
 
 // PersonPageLister helps list PersonPages.
+// All objects returned here must be treated as read-only.
 type PersonPageLister interface {
 	// List lists all PersonPages in the indexer.
+	// Objects returned here must be treated as read-only.
 	List(selector labels.Selector) (ret []*v1.PersonPage, err error)
 	// PersonPages returns an object that can list and get PersonPages.
 	PersonPages(namespace string) PersonPageNamespaceLister
@@ -58,10 +60,13 @@ func (s *personPageLister) PersonPages(namespace string) PersonPageNamespaceList
 }
 
 // PersonPageNamespaceLister helps list and get PersonPages.
+// All objects returned here must be treated as read-only.
 type PersonPageNamespaceLister interface {
 	// List lists all PersonPages in the indexer for a given namespace.
+	// Objects returned here must be treated as read-only.
 	List(selector labels.Selector) (ret []*v1.PersonPage, err error)
 	// Get retrieves the PersonPage from the indexer for a given namespace and name.
+	// Objects returned here must be treated as read-only.
 	Get(name string) (*v1.PersonPage, error)
 	PersonPageNamespaceListerExpansion
 }
